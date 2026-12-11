@@ -1,0 +1,46 @@
+---
+import PostList from '../components/PostList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Base from '../layouts/Base.astro';
+import { getPublishedPosts } from '../lib/blog';
+import { getProjects } from '../lib/projects';
+
+const projects = (await getProjects()).filter((project) => project.data.featured);
+const posts = await getPublishedPosts();
+---
+
+<Base home title="Rassul Bessimbekov · rassul.dev" description="Software engineer in Almaty. I build things for the web, venture beyond it, and write about what I learn.">
+  <section class="home-intro" aria-labelledby="intro-heading">
+    <div>
+      <h1 id="intro-heading">Hey, I'm Rassul. <span class="heading-accent blinking" aria-hidden="true">_</span></h1>
+      <p class="home-tagline">Building things, breaking things, figuring things out.</p>
+      <p>I'm a software engineer based in Almaty, Kazakhstan. I build things for the web, occasionally venture beyond it, and write about what I learn along the way.</p>
+      <p>This is my little corner of the internet.</p>
+    </div>
+    <img
+      class="home-avatar"
+      src="/images/rassul-avatar-160.webp"
+      srcset="/images/rassul-avatar-160.webp 1x, /images/rassul-avatar-320.webp 2x"
+      width="160"
+      height="160"
+      alt="Rassul with mountains in the background"
+      decoding="async"
+    />
+  </section>
+
+  <section class="home-section" aria-labelledby="blog-heading">
+    <div class="section-heading">
+      <h2 id="blog-heading">Recent writing</h2>
+      <a href="/blog/">All posts <span aria-hidden="true">→</span></a>
+    </div>
+    <PostList posts={posts.slice(0, 3)} compact />
+  </section>
+
+  <section class="home-section" aria-labelledby="building-heading">
+    <div class="section-heading">
+      <h2 id="building-heading">Currently building</h2>
+      <a href="/projects/">All projects <span aria-hidden="true">→</span></a>
+    </div>
+    <ProjectList projects={projects} compact />
+  </section>
+</Base>

@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="About" description="Software engineer in Almaty. Work across fintech, publishing, and education, and a bit outside of it.">
+  <header class="page-heading">
+    <h1>About</h1>
+  </header>
+
+  <div class="about-intro">
+    <div class="about-copy">
+      <p>I'm a software engineer based in Almaty, Kazakhstan, with a background in frontend development and a growing interest in systems beyond the browser.</p>
+      <p>My work has taken me across fintech, digital publishing, and education. These days, I work on banking applications at ForteBank and spend some of my free time building tools I'd like to use myself.</p>
+      <p class="about-links">
+        <a href="https://github.com/zhassbala" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+        <span aria-hidden="true"> · </span>
+        <a href="https://www.linkedin.com/in/rassul-bessimbekov" target="_blank">LinkedIn <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+    <img
+      class="about-portrait"
+      src="/images/rassul-portrait-240.webp"
+      srcset="/images/rassul-portrait-240.webp 1x, /images/rassul-portrait-480.webp 2x"
+      width="240"
+      height="240"
+      alt="Portrait of Rassul in the mountains"
+      decoding="async"
+    />
+  </div>
+
+  <section class="about-section" aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Experience</h2>
+
+    <article class="resume-entry">
+      <header>
+        <h3>ForteBank</h3>
+        <p class="resume-period"><time datetime="2025-03">Mar 2025</time> – Present</p>
+      </header>
+      <p class="resume-role">Software Engineer</p>
+      <p class="resume-summary">Building digital banking services with React and TypeScript, including international SWIFT transfers, biometric authentication, digital signing, and card management.</p>
+      <p class="resume-summary">Contributed to the transition from a Next.js-based application to a modular frontend architecture, with a focus on maintainability, reusable infrastructure, and integration with native mobile applications.</p>
+    </article>
+
+    <article class="resume-entry">
+      <header>
+        <h3>Kursiv</h3>
+        <p class="resume-period"><time datetime="2023-09">Sep 2023</time> – <time datetime="2025-03">Mar 2025</time></p>
+      </header>
+      <p class="resume-role">Software Engineer</p>
+      <p class="resume-summary">Developed and maintained <a href="https://kursiv.media/" target="_blank">Kursiv</a> and <a href="https://qalam.global/" target="_blank">Qalam</a>, two digital publishing platforms built with Nuxt 3.</p>
+      <p class="resume-summary">Focused on server-side rendering, caching, SEO, and web performance. Designed a custom caching mechanism inspired by on-demand ISR, reduced layout shifts, and improved page loading performance across both platforms.</p>
+    </article>
+
+    <article class="resume-entry">
+      <header>
+        <h3>TheRostr</h3>
+        <p class="resume-period"><time datetime="2022-06">Jun 2022</time> – <time datetime="2023-08">Aug 2023</time></p>
+      </header>
+      <p class="resume-role">Software Engineer</p>
+      <p class="resume-summary">Worked across the frontend and backend, developing data visualization features, notification systems, and internal tooling.</p>
+      <p class="resume-summary">Contributed to migrating the backend from Firebase Functions to Express.js and MongoDB, while improving code reliability through automated testing.</p>
+    </article>
+
+    <article class="resume-entry">
+      <header>
+        <h3>Wisk Telecom Solutions</h3>
+        <p class="resume-period"><time datetime="2022-06">Jun 2022</time> – <time datetime="2022-08">Aug 2022</time></p>
+      </header>
+      <p class="resume-role">Frontend Developer</p>
+      <p class="resume-summary">Led the development of a reusable UI component library within a five-person frontend team. Established frontend conventions, reviewed code, and mentored junior developers.</p>
+    </article>
+
+    <article class="resume-entry">
+      <header>
+        <h3>Educenter</h3>
+        <p class="resume-period"><time datetime="2020-09">Sep 2020</time> – <time datetime="2022-04">Apr 2022</time></p>
+      </header>
+      <p class="resume-role">Frontend Developer</p>
+      <p class="resume-summary">Started my professional career developing educational software with Vue.js and Vuex. Worked on a platform redesign, reusable components, and a shared frontend foundation supporting client-specific applications.</p>
+    </article>
+  </section>
+
+  <section class="about-section" aria-labelledby="education-heading">
+    <h2 id="education-heading">Education</h2>
+    <article class="resume-entry">
+      <header>
+        <h3>Suleyman Demirel University</h3>
+        <p class="resume-period"><time datetime="2019">2019</time> – <time datetime="2023">2023</time></p>
+      </header>
+      <p class="resume-role">Computer Science · Almaty, Kazakhstan</p>
+    </article>
+  </section>
+
+  <section class="about-section" aria-labelledby="interests-heading">
+    <h2 id="interests-heading">Engineering interests</h2>
+    <div class="about-copy">
+      <p>My primary stack is TypeScript, React, Vue, and their respective ecosystems. I'm comfortable working across the frontend and backend, although frontend engineering remains my strongest area.</p>
+      <p>I'm particularly interested in software architecture, web performance, rendering strategies, and developer tooling. I tend to gravitate towards problems that involve improving how software is built, maintained, and used.</p>
+      <p>Outside of my professional stack, I'm currently exploring Go, Rust, and agentic development through personal projects.</p>
+    </div>
+  </section>
+
+  <section class="about-section" aria-labelledby="personal-heading">
+    <h2 id="personal-heading">Outside of work</h2>
+    <p class="about-copy">I play guitar, go to the gym, watch anime, and drink a lot of tea. Not everything has to be a side project.</p>
+  </section>
+</Base>

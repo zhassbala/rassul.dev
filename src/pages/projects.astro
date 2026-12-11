@@ -1,0 +1,17 @@
+---
+import ProjectList from '../components/ProjectList.astro';
+import Base from '../layouts/Base.astro';
+import { getProjects } from '../lib/projects';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Things I'm building, experimenting with, or maintaining.">
+  <header class="page-heading">
+    <h1>Projects</h1>
+    <p>Things I'm building, experimenting with, or maintaining.</p>
+  </header>
+  <section class="reading-width" aria-label="Project list">
+    <ProjectList projects={projects} heading="h2" />
+  </section>
+</Base>

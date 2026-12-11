@@ -1,0 +1,24 @@
+---
+import BlogArchive from '../../../components/BlogArchive.astro';
+import Base from '../../../layouts/Base.astro';
+import { getPostTags, getPublishedPosts, type PublishedPost } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return getPostTags(posts).map((tag) => ({ params: { tag }, props: { posts, tag } }));
+}
+
+interface Props {
+  posts: PublishedPost[];
+  tag: string;
+}
+
+const { posts, tag } = Astro.props;
+---
+
+<Base title={`#${tag}`} description={`Posts tagged #${tag}.`}>
+  <header class="page-heading">
+    <h1>#{tag}</h1>
+  </header>
+  <BlogArchive posts={posts} selected={tag} />
+</Base>

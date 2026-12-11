@@ -1,0 +1,15 @@
+---
+import BlogArchive from '../../components/BlogArchive.astro';
+import Base from '../../layouts/Base.astro';
+import { getPublishedPosts } from '../../lib/blog';
+
+const posts = await getPublishedPosts();
+---
+
+<Base title="Blog" description="Notes on frontend development, web performance, and developer tooling.">
+  <header class="page-heading">
+    <h1>Blog</h1>
+    <p>Notes on building for the web, making sites faster, and making development a little easier.</p>
+  </header>
+  <BlogArchive posts={posts} />
+</Base>

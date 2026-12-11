@@ -1,0 +1,22 @@
+---
+interface Props {
+  tags: string[];
+  archive?: boolean;
+  selected?: string;
+}
+
+const { tags, archive = false, selected } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class:list={['tag-list', { 'tag-list-archive': archive }]} role="list">
+    {archive && (
+      <li><a href="/blog/" aria-current={!selected ? 'page' : undefined}>All posts</a></li>
+    )}
+    {tags.map((tag) => (
+      <li>
+        <a href={`/blog/tag/${tag}/`} aria-current={selected === tag ? 'page' : undefined}>#{tag}</a>
+      </li>
+    ))}
+  </ul>
+)}

@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getPublishedPosts } from '../lib/blog';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  heading?: 'h2' | 'h3';
+  compact?: boolean;
+}
+
+const { projects, heading: Heading = 'h3', compact = false } = Astro.props;
+const articles = new Map((await getPublishedPosts()).map((post) => [post.id, post]));
+const entries = projects.map((project) => {
+  const article = project.data.article ? articles.get(project.data.article) : undefined;
+  if (project.data.article && !article) {
+    throw new Error(`Project "${project.data.title}" links to unknown article "${project.data.article}".`);
+  }
+  return {
+    ...project.data,
+    articleHref: article ? `/blog/${article.id}/` : undefined,
+    articleTitle: article?.data.title,
+  };
+});
+---
+
+<ul class:list={['project-list', { 'project-list-compact': compact }]} role="list">
+  {entries.map((project) => (
+    <li>
+      <div class="project-heading">
+        <Heading>
+          {compact && project.articleHref ? <a href={project.articleHref}>{project.title}</a> : project.title}
+        </Heading>
+        {project.status && <p class="project-status">{project.status}</p>}
+      </div>
+      <p>{compact ? project.summary ?? project.description : project.description}</p>
+      {project.technologies.length > 0 && <p class="project-meta">{project.technologies.join(' · ')}</p>}
+      {!compact && project.articleHref && (
+        <p class="project-links"><a href={project.articleHref}>{project.articleTitle}</a></p>
+      )}
+      {!compact && project.repository && (
+        <p class="project-links"><a href={project.repository} target="_blank">Source <span aria-hidden="true">↗</span></a></p>
+      )}
+      {!compact && project.website && (
+        <p class="project-links"><a href={project.website} target="_blank">Website <span aria-hidden="true">↗</span></a></p>
+      )}
+    </li>
+  ))}
+</ul>

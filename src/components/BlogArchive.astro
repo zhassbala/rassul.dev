@@ -1,0 +1,32 @@
+---
+import { getPostTags, type PublishedPost } from '../lib/blog';
+import PostList from './PostList.astro';
+import TagLinks from './TagLinks.astro';
+
+interface Props {
+  posts: PublishedPost[];
+  selected?: string;
+}
+
+const { posts, selected } = Astro.props;
+const years = Map.groupBy(
+  selected ? posts.filter(({ data }) => data.tags.includes(selected)) : posts,
+  ({ data }) => data.date.slice(0, 4),
+);
+---
+
+<nav class="archive-nav" aria-label="Blog filters">
+  {years.size > 1 && (
+    <ul class="archive-years" role="list">
+      {[...years.keys()].map((year) => <li><a href={`#year-${year}`}>{year}</a></li>)}
+    </ul>
+  )}
+  <TagLinks tags={getPostTags(posts)} archive selected={selected} />
+</nav>
+{[...years].map(([year, entries]) => (
+  <section class="archive-year" aria-labelledby={`year-${year}`}>
+    <h2 id={`year-${year}`}>{year}</h2>
+    <PostList posts={entries} />
+  </section>
+))}
+{years.size === 0 && <p>No posts published yet.</p>}

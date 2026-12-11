@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import TagLinks from '../../components/TagLinks.astro';
+import Base from '../../layouts/Base.astro';
+import { getPublishedPosts, type PublishedPost } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: PublishedPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const formatter = new Intl.DateTimeFormat('en-US', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Base title={post.data.title} description={post.data.description} kind="article" published={post.data.date} tags={post.data.tags}>
+  <article>
+    <header class="page-heading article-heading reading-width">
+      <a href="/blog/">← Blog</a>
+      <time datetime={post.data.date}>{formatter.format(new Date(post.data.date))}</time>
+      <h1>{post.data.title}</h1>
+      <TagLinks tags={post.data.tags} />
+    </header>
+    <div class="prose reading-width"><Content /></div>
+  </article>
+</Base>

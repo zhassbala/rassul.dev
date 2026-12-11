@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+public/admin/
+tina/__generated__/
+.tina/
+.env
+.env.*
+!.env.example
+.DS_Store
